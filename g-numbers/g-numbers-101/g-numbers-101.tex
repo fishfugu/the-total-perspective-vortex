@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+
+\title{A Minimal Turn--Scale System with \(g = \tfrac{1}{0}\) via a Unary Operator \(G\)}
+\author{}
+\date{}
+
+\newtheorem{axiom}{Axiom}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a two-dimensional real vector space of formal expressions \(a+b g\) with \(a,b\in\mathbb{R}\). A unary operator \(G\) models ``division by zero'' as a turn--and--scale map: it (i) rotates directions by a fixed monotone angle update \(f\), chosen to realise the sequence \(\theta_n=2\arctan n\), and (ii) rescales radii by a constant factor \(\lambda>1\). We define \(g:=G(1)\) and adopt the notation \(x/0 := G(x)\). Iterating \(G\) turns numbers monotonically toward the opposite real ray (never reaching it in finitely many steps), while iterating \(G^{-1}\) collapses radii to \(0\). Ordinary scalar multiplication by real numbers (including \(0\)) remains unchanged, avoiding ring-theoretic contradictions. In this way, division by zero is interpreted as a controlled geometric process that recovers the classical association ``division by zero $\to$ infinity'' in a refined form.
+\end{abstract}
+
+\section{Carrier and geometry}
+
+\begin{axiom}[Underlying space]
+Numbers are expressions of the form
+\[
+x = a + b g,\qquad a,b\in\mathbb{R}.
+\]
+Here \(a\) is the \emph{real part} and \(b g\) is the \emph{\(g\)-part}.
+\end{axiom}
+
+\begin{definition}[Euclidean data]
+Identify \(a+b g\) with the point \((a,b)\in\mathbb{R}^2\).
+Define
+\[
+\|a+b g\| := \sqrt{a^2+b^2},\qquad
+\arg(a+b g) \in (-\pi,\pi]\ \text{as the usual polar angle}.
+\]
+Thus \(\arg(1)=0\) and \(\arg(g)=\tfrac{\pi}{2}\).
+\end{definition}
+
+\section{Division by zero as a turn--and--scale operator}
+
+\begin{axiom}[Angle update]
+Define \(f:(-\pi,\pi)\to(-\pi,\pi)\) by
+\[
+f(\theta)\ :=\ 2\arctan\!\bigl(\tan(\tfrac{\theta}{2})+1\bigr),
+\]
+extended continuously at endpoints, and extended to all angles by odd symmetry:
+\(f(\theta+\pi)=f(\theta)+\pi\) modulo \(2\pi\).
+\end{axiom}
+
+\begin{remark}
+Starting from \(\theta_0=0\) and iterating \(\theta_{n+1}=f(\theta_n)\) yields
+\(\theta_n=2\arctan n\), increasing to \(\pi\) while never attaining it.
+\end{remark}
+
+\begin{axiom}[Turn--and--scale operator \(G\)]
+Fix a constant \(\lambda>1\). Define \(G: \mathbb{R}^2 \to \mathbb{R}^2\) by
+\[
+G(0)=0,\qquad
+G(x)=\lambda\,\|x\|\Bigl(\cos f(\arg x)\ ,\ \sin f(\arg x)\Bigr).
+\]
+We \emph{define} \(g:=G(1)\) and adopt the notation \(x/0 := G(x)\).
+\end{axiom}
+
+\begin{remark}[Interpretation]
+Applying \(G\) rotates the direction of a nonzero number by \(f\) and scales its
+radius by \(\lambda\). Thus \(1/0=G(1)=g\) has angle \(\tfrac{\pi}{2}\) and radius \(\lambda\).
+Any further divisions by \(0\) continue to turn toward \(\pi\) while expanding radii by \(\lambda\).
+\end{remark}
+
+\section{Elementary properties of iterates}
+
+\begin{proposition}[Prototype angle sequence]
+Let \(\theta_0=\arg(1)=0\) and \(\theta_{n+1}=f(\theta_n)\).
+Then for all \(n\ge 1\),
+\[
+\theta_n\ =\ 2\arctan n\qquad\text{and hence}\qquad \theta_n \nearrow \pi\ \text{as }n\to\infty.
+\]
+\end{proposition}
+
+\begin{proposition}[Norm scaling under iterates]
+For any number \(x\) and any integer \(n\), one has
+\[
+\|G^{\,n}(x)\| = \lambda^{n}\,\|x\|\qquad(\text{with }\lambda^{n}:=\lambda^{-|n|}\text{ for }n<0).
+\]
+\end{proposition}
+
+\begin{proposition}[Asymptotic turning toward \(-1\)]
+For any nonzero \(x\), the angle sequence \(\arg\bigl(G^{\,n}(x)\bigr)\) converges to \(\pi\), i.e.\ the angle of \(-1\). In particular,
+\[
+\arg\bigl(G^{\,n}(1)\bigr)=2\arctan n\ \xrightarrow[n\to\infty]{}\ \pi.
+\]
+\end{proposition}
+
+\section{Division by \(g\), collapse to \(0\), and scalar zero}
+
+\begin{definition}[Division by \(g\)]
+We define division by \(g\) to be application of \(G^{-1}\):
+\[
+x\,/\,g\ :=\ G^{-1}(x)\ =\ \frac{1}{\lambda}\,\|x\|\Bigl(\cos f^{-1}(\arg x),\ \sin f^{-1}(\arg x)\Bigr).
+\]
+\end{definition}
+
+\begin{proposition}[Iterated division by \(g\) collapses to the origin]
+For any \(x\),
+\[
+G^{-n}(x)\ \xrightarrow[n\to\infty]{}\ 0.
+\]
+\end{proposition}
+
+\begin{axiom}[Scalar multiplication by real numbers is unchanged]
+For \(\alpha\in\mathbb{R}\) and \(x=a+b g\), the scalar product \(\alpha x\) is the usual vector-space scaling. In particular, \(0\cdot x=0\) for all \(x\).
+\end{axiom}
+
+\begin{remark}[Reconciling ``\(\times 0\)'' with division by \(g\)]
+We do \emph{not} identify \(x/g\) with \(x\times 0\).
+Instead, \(x\times 0=0\) is the usual scalar rule, while
+\[
+\lim_{n\to\infty} \underbrace{\bigl(\cdots((x/g)/g)\cdots\bigr)/g}_{n\ \text{times}}
+=\lim_{n\to\infty}G^{-n}(x)=0
+\]
+gives a dynamical viewpoint: repeated division by \(g\) (\(=G^{-1}\)) models a collapse to \(0\) consistent with the annihilator role of the scalar \(0\).
+\end{remark}
+
+\section{Why \(G\) is not left-multiplication by \(g\)}
+
+\begin{remark}[Avoiding ring contradictions]
+If one tried to define an internal product \(\star\) on these numbers and enforce \(G(x)=g\star x\), then \(x/g\) would morally be \(x\star g^{-1}\). Making ``divide by \(g\)'' coincide with ``multiply by \(0\)'' would force \(0\) to be both an annihilator (\(x\star 0=0\)) and a right inverse of \(g\), a contradiction. We therefore treat \(G\) and \(G^{-1}\) as \emph{unary} operators, separate from any bilinear product; scalar multiplication by real numbers (including \(0\)) remains the standard operation.
+\end{remark}
+
+\section{Interpretation and Infinity}
+
+\begin{remark}[Orbits under \(G\) and \(G^{-1}\)]
+\begin{itemize}
+  \item Finite applications of \(G\) (\emph{division by \(0\)} repeatedly) rotate numbers toward the negative real axis while expanding their radius by \(\lambda^n\). In the limit \(n\to\infty\), the orbit escapes along the ray of \(-1\) with unbounded norm, i.e.\ it approaches \(-\infty\) on the real line.
+  \item Finite applications of \(G^{-1}\) (\emph{division by \(g\)} repeatedly) reverse the rotation and shrink the radius by \(\lambda^{-n}\). In the limit \(n\to\infty\), all orbits collapse to \(0\).
+  \item Scalar multiplication by \(0\) yields exactly the same endpoint: \(0\cdot x=0\). Thus the algebraic annihilator and the dynamical collapse are consistent.
+\end{itemize}
+\end{remark}
+
+\begin{remark}[Connection with infinity]
+Classically, ``divide by zero'' has been associated with ``$\infty$''. In this framework,
+\begin{itemize}
+  \item the orbit of \(1\) under repeated \(G\) tends toward \(-\infty\) on the real axis,
+  \item while the orbit under \(G^{-1}\) tends toward \(0\).
+\end{itemize}
+If we compactify the real axis projectively (or imagine gluing $+\infty$ and $-\infty$ together on a torus), then the limit of iterated division by zero is precisely the ``point at infinity''. Thus the traditional heuristic is recovered, but only after passing through the \(g\)-dimension: the system never ``crosses back'' onto the real axis in finite time, avoiding contradictions.
+\end{remark}
+
+\section{Summary}
+We have:
+\begin{itemize}
+  \item Numbers written as \(a+b g\) with real \(a,b\).
+  \item A unary operator \(G\) (``divide by \(0\)'') that \emph{turns} directions by \(f\) and \emph{scales} radii by \(\lambda>1\).
+  \item The definition \(g:=G(1)\) and the notation \(x/0:=G(x)\).
+  \item Iterates \(G^{\,n}(1)\) at angles \(2\arctan n\) which increase to \(\pi\) (never reaching it), matching the intended asymptotics toward the opposite real ray.
+  \item Division by \(g\) as \(G^{-1}\), with \(G^{-n}(x)\to 0\), providing a clean bridge to the usual rule \(0\cdot x=0\).
+  \item An interpretation in which repeated division by zero corresponds to escape to infinity, while repeated division by \(g\) corresponds to collapse to zero, recovering the classical heuristic in a geometrically refined way.
+\end{itemize}
+\end{document}

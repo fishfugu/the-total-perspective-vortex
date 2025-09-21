@@ -1,0 +1,155 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+% --- Macros ---
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Fbar}{\overline{\mathbb{F}}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\OO}{\mathcal{O}} % point at infinity
+\newcommand{\divisor}{\operatorname{div}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Frob}{\operatorname{Frob}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\begin{document}
+
+\begin{center}
+  {\Large \textbf{Lines on elliptic curves over finite fields: intersections, divisors, and conjugate pairs}}\\[0.5em]
+  {\large Introductory notes}
+\end{center}
+
+\paragraph{Standing hypotheses.}
+Let $k$ be a field of characteristic $p\ge 0$ with $p\neq 2,3$. Let $A,B\in k$ with discriminant $\Delta = -16(4A^3+27B^2)\ne 0$. Consider the nonsingular affine cubic
+\[
+  E:\ y^2 = x^3 + A x + B\subset \mathbb{A}^2_k,
+\]
+with projective closure $\widetilde E\subset \mathbb{P}^2_k$ given by
+\[
+  \widetilde E:\ Y^2Z = X^3 + A X Z^2 + B Z^3.
+\]
+Its unique point at infinity is $\OO=[0:1:0]$.
+
+\section*{1. Bézout, multiplicities, and the slogan ``three intersections''}
+
+Over an algebraically closed field $\overline{k}$, Bézout's theorem says that a projective line $L\subset\mathbb{P}^2_{\overline{k}}$ meets $\widetilde E$ in exactly $3$ points counted with multiplicity. Concretely:
+\begin{itemize}[leftmargin=2em]
+  \item If $L$ is neither vertical nor tangent, then $L\cap \widetilde E=\{P,Q,R\}$ consists of three distinct simple points.
+  \item If $L$ is tangent to $\widetilde E$ at $P$, then $P$ occurs with multiplicity $2$ and there is a third point $R$.
+  \item If $L$ is the vertical line $X=cZ$, then $L$ meets $\widetilde E$ at $P=(c,\,y_0)$, $-P=(c,\,-y_0)$ (when they exist), and at $\OO$; the total multiplicity is $3$ in all cases.
+  \item The line at infinity $Z=0$ meets $\widetilde E$ at $\OO$ with multiplicity $3$.
+\end{itemize}
+Thus the informal slogan is correct \emph{over $\overline{k}$ and with multiplicities}. Over a non–algebraically closed field $k$ (e.g. $\Fp$) the three intersection points need not all lie in $k$; they may live in an extension.
+
+\section*{2. The group law and the relation $P+Q+R=\OO$}
+
+The elliptic curve group law can be characterised by the following divisor identity.
+
+\begin{proposition}[Divisor of a line restricted to $\widetilde E$]
+Let $L(X,Y,Z)=aX+bY+cZ$ be a projective line with coefficients in $k$, and let $f=\dfrac{L}{Z}$ be the corresponding rational function on $\widetilde E$. Over $\overline{k}$ one has
+\[
+  \divisor(f) = (P)+(Q)+(R) - 3(\OO),
+\]
+where $P,Q,R\in \widetilde E(\overline{k})$ are the (possibly repeated) intersection points $\widetilde E\cap L$.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+The zeroes of $f$ occur precisely where $L=0$ on $\widetilde E$, i.e. at the intersection points with multiplicity equal to the intersection multiplicity. The poles of $f$ occur only at $Z=0$, i.e. at $\OO$, with order $3$ because $f$ has a simple pole along $Z=0$ in $\mathbb{P}^2$ and $\widetilde E$ meets $Z=0$ with multiplicity $3$.
+\end{proof}
+
+Write $\Pic^0(\widetilde E)$ for the degree–zero Picard group. The map
+\[
+  \iota:\ \widetilde E(\overline{k})\to \Pic^0(\widetilde E),\qquad P\mapsto (P)-(\OO)
+\]
+identifies $\widetilde E(\overline{k})$ with $\Pic^0(\widetilde E)$, and the group law is transported from divisor class addition. Applying $[\cdot]$ to the identity above gives
+\[
+  \big[(P)-(\OO)\big] + \big[(Q)-(\OO)\big] + \big[(R)-(\OO)\big] = 0\ \in \Pic^0(\widetilde E),
+\]
+which is precisely the assertion that, in the elliptic curve group,
+\[
+  P\oplus Q\oplus R = \OO.
+\]
+This is the rigorous content of the geometric rule ``three collinear points sum to $\OO$'' (counting multiplicity and working over $\overline{k}$).
+
+\section*{3. Specialisation to $k=\Fp$ and Galois types of intersections}
+
+Assume now $k=\Fp$ and $E$ is defined over $\Fp$. Let $L$ be a line defined over $\Fp$. Consider the Frobenius automorphism $\Frob_p:\ (x,y)\mapsto (x^p,y^p)$ on $\widetilde E(\Fbar)$. One has $\Frob_p(L)=L$ and $\Frob_p(\widetilde E)=\widetilde E$, so $\Frob_p$ permutes the multiset $\{P,Q,R\}$.
+
+\begin{proposition}[Decomposition types over $\Fp$]
+With notation as above, exactly one of the following holds:
+\begin{enumerate}[label=(\alph*)]
+  \item $P,Q,R\in \widetilde E(\Fp)$ are all $\Fp$–rational;
+  \item exactly one of $P,Q,R$ lies in $\widetilde E(\Fp)$ and the other two form a conjugate pair in $\widetilde E(\F_{p^2})\setminus \widetilde E(\Fp)$ with $\Frob_p(Q)=R$;
+  \item one point $P\in \widetilde E(\Fp)$ occurs with multiplicity $2$ (a tangent defined over $\Fp$) and the third point $R\in \widetilde E(\Fp)$;
+  \item in the inflection case, a point $P\in \widetilde E(\Fp)$ occurs with multiplicity $3$ (a flex line defined over $\Fp$).
+\end{enumerate}
+In all cases the divisor $(P)+(Q)+(R)$ is Galois–invariant, and $P\oplus Q\oplus R=\OO$ in $\widetilde E(\Fbar)$.
+\end{proposition}
+
+\begin{remark}
+The informal statement ``every $\Fp$–line through the $p\times p$ grid has three solutions on $E$'' should be read as: \emph{over $\Fbar$ and with multiplicity}, there are three intersection points; the $\Fp$–rational \emph{subset} of these can have cardinality $0,1,2,3$ depending on the case.
+\end{remark}
+
+\section*{4. The role of $\sqrt{-1}$: quadratic residues and $\F_{p^2}$}
+
+The equation $u^2\equiv -1\pmod p$ has solutions in $\Fp$ if and only if $p\equiv 1\pmod 4$. Equivalently, the Legendre symbol satisfies $\left(\frac{-1}{p}\right)=1$. When this holds, we can choose $i\in\Fp$ with $i^2=-1$.
+
+If $p\equiv 3\pmod 4$, then $-1$ is \emph{not} a square in $\Fp$, but it becomes a square in the quadratic extension $\F_{p^2}$. In fact, for any nonsquare $d\in\Fp^{\times}$ one has
+\[
+  \F_{p^2} \cong \Fp[T]/(T^2-d),
+\]
+so in particular $\F_{p^2}\cong \Fp[i]/(i^2+1)$. Every element of $\F_{p^2}$ can be written uniquely as $a+bi$ with $a,b\in\Fp$. The Frobenius $\Frob_p$ acts by $\Frob_p(a+bi)=a-b i$ because $i^p=-i$.
+
+\begin{proposition}[Conjugate pairs]
+Let $L$ be a line over $\Fp$. If $L\cap \widetilde E$ contains a pair of non–$\Fp$ points with coordinates in $\F_{p^2}$, they occur as a conjugate pair $Q=a+bi$, $R=a-bi$ under $\Frob_p$. Their sum in the elliptic curve group is $Q\oplus R = -P\in \widetilde E(\Fp)$, where $P$ is the third (necessarily $\Fp$–rational) intersection point.
+\end{proposition}
+
+\begin{proof}[Idea]
+Galois invariance of $(P)+(Q)+(R)$ forces $\Frob_p$ to permute $\{Q,R\}$ and fix $P$. Writing coordinates in $\F_{p^2}=\Fp(i)$ exhibits $R=\Frob_p(Q)$ as the ``conjugate'' of $Q$. The group relation $P\oplus Q\oplus R=\OO$ holds in $\widetilde E(\Fbar)$, hence $Q\oplus R=-P\in \widetilde E(\Fp)$.
+\end{proof}
+
+\section*{5. Vertical lines and the point at infinity}
+
+For a vertical line $x=c$ (i.e. $X=cZ$) one has
+\[
+  y^2 = c^3 + Ac + B =: r. 
+\]
+If $r\ne 0$, then over $\overline{k}$ the intersections are $P=(c,\sqrt r)$, $-P=(c,-\sqrt r)$ and $\OO$; if $r=0$ then $(c,0)$ is a point of order two and occurs with multiplicity $2$ together with $\OO$. In all cases, $(P)+( -P)+ (\OO)$ is the intersection divisor, and $P\oplus(-P)\oplus \OO=\OO$.
+
+\section*{6. Examples over small primes}
+
+\paragraph{Example 1 ($p=5$).} Here $-1\equiv 4$ is a square, with $\pm 2$ its square roots. Thus $i=2\in\Fp$. If $L$ meets $\widetilde E$ in two non–$\Fp$ points, they necessarily lie in a larger extension (e.g. $\F_{5^n}$ with $n\ge 2$), but any pair in $\F_{25}$ would reduce to a pair $a\pm bi$ with $a,b\in\F_5$.
+
+\paragraph{Example 2 ($p=7$).} Here $p\equiv 3\pmod 4$, so $-1$ is not a square in $\F_7$. If $L$ has exactly one $\F_7$–point of intersection with $\widetilde E$, the other two points lie in $\F_{49}$ and are interchanged by $\Frob_7$.
+
+\section*{7. Takeaways}
+
+\begin{itemize}[leftmargin=2em]
+  \item The identity $P\oplus Q\oplus R=\OO$ for a line $L$ is \emph{always} true over the algebraic closure, with multiplicities.
+  \item Over $\Fp$, the triple $\{P,Q,R\}$ may not be entirely $\Fp$–rational; when two points are non–$\Fp$, they occur as a Frobenius–conjugate pair in $\F_{p^2}$ (or in a further extension).
+  \item The heuristic ``use $i=\sqrt{-1}$'' is legitimate inside $\F_{p^2}$, not necessarily in $\Fp$ unless $p\equiv 1\pmod 4$.
+\end{itemize}
+
+\bigskip
+\noindent\textbf{Possible extensions.} One can add: (i) a precise account of intersection multiplicities via local parameters; (ii) the link between flexes and 3–torsion; (iii) explicit formulae for the group law and reflection $(x,y)\mapsto (x,-y)$ over $\Fp$.
+
+\end{document}
